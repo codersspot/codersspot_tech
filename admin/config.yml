@@ -1,0 +1,68 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "blogs"
+    label: "Blogs (Markdown)"
+    folder: "content/blogs"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    fields:
+      - { label: "ID (slug)", name: "id", widget: "string" }
+      - { label: "Category", name: "category", widget: "string" }
+      - { label: "Date", name: "date", widget: "string", hint: "e.g. December 2026" }
+      - { label: "Read Time", name: "readTime", widget: "string", default: "4 min read" }
+      - label: "Card Theme"
+        name: "theme"
+        widget: "select"
+        options: ["theme-orange", "theme-sky", "theme-light"]
+        default: "theme-orange"
+      - { label: "Index Label", name: "index", widget: "string", hint: "e.g. 04 / GROWTH" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Body (Markdown)", name: "body", widget: "markdown" }
+
+  - name: "site-data"
+    label: "Projects & Blog Index"
+    files:
+      - name: "projects"
+        label: "Projects"
+        file: "data/projects.json"
+        fields:
+          - name: "items"
+            label: "Projects List"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.category}})"
+            fields:
+              - { label: "ID (slug)", name: "id", widget: "string" }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options: ["Content Creation", "Web Development", "App Development", "Marketing Consultancy"]
+              - label: "Card Theme"
+                name: "theme"
+                widget: "select"
+                options: ["theme-orange", "theme-sky", "theme-light"]
+                default: "theme-orange"
+              - { label: "Index Label", name: "index", widget: "string", hint: "e.g. 07 / WEB PLATFORM" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Client", name: "client", widget: "string" }
+              - { label: "Key Metric", name: "metric", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "Challenge", name: "challenge", widget: "text" }
+              - { label: "Solution", name: "solution", widget: "text" }
+
+      - name: "blogs-index"
+        label: "Published Blog Filenames"
+        file: "data/blogs.json"
+        fields:
+          - name: "items"
+            label: "Markdown Filenames (in content/blogs/)"
+            widget: "list"
+            field: { label: "Filename", name: "file", widget: "string", hint: "e.g. my-new-post.md" }
