@@ -190,6 +190,11 @@ function initSpaLinks() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Clean up any leftover hash routes from older cached visits
+  if (window.location.hash && window.location.hash.startsWith('#/')) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
   initModal();
   initHeaderAndMenu();
   initSpaLinks();
