@@ -39,9 +39,15 @@ const ROUTES = {
   }
 };
 
-function getRouteFromHash() {
-  const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
-  return ROUTES[raw] ? raw : 'home';
+function getRouteFromPath() {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!path || path === 'home') return 'home';
+  return ROUTES[path] ? path : 'home';
+}
+
+function navigateTo(url) {
+  history.pushState(null, '', url);
+  renderRoute();
 }
 
 function updateActiveNav(route) {
@@ -75,7 +81,7 @@ function closeNavDropdown() {
 }
 
 async function renderRoute() {
-  const routeKey = getRouteFromHash();
+  const routeKey = getRouteFromPath();
   const route = ROUTES[routeKey];
   const app = document.getElementById('app');
   if (!app || !route) return;
@@ -104,13 +110,13 @@ function initNavServicesDropdown() {
   menu.innerHTML =
     ALL_SERVICES.map(
       (s) => `
-      <a href="#/services?item=${s.id}" class="nav-dropdown-item" role="menuitem">
+      <a href="/services?item=${s.id}" class="nav-dropdown-item" role="menuitem">
         <span class="nav-dropdown-item-cat">${s.index}</span>
         <span class="nav-dropdown-item-title">${s.title}</span>
       </a>
     `
     ).join('') +
-    `<a href="#/services" class="nav-dropdown-all" role="menuitem">View All Services &rarr;</a>`;
+    `<a href="/services" class="nav-dropdown-all" role="menuitem">View All Services &rarr;</a>`;
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -158,14 +164,36 @@ function initHeaderAndMenu() {
   }
 }
 
+function initSpaLinks() {
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+    const anchor = e.target.closest('a[href]');
+    if (!anchor) return;
+    if (anchor.target && anchor.target !== '_self') return;
+    if (anchor.hasAttribute('download')) return;
+
+    const href = anchor.getAttribute('href') || '';
+    if (!href.startsWith('/') || href.startsWith('/admin')) return;
+
+    e.preventDefault();
+    if (href !== window.location.pathname + window.location.search) {
+      navigateTo(href);
+    } else {
+      closeModal();
+      closeMobileMenu();
+      closeNavDropdown();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initModal();
   initHeaderAndMenu();
-
-  if (!window.location.hash) {
-    window.location.replace('#/home');
-  }
+  initSpaLinks();
 
   renderRoute();
-  window.addEventListener('hashchange', renderRoute);
+  window.addEventListener('popstate', renderRoute);
 });

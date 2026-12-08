@@ -18,8 +18,8 @@ export async function renderHome() {
               From viral video editing, graphic design, and iconic logos to custom web apps, mobile platforms, and marketing consultancy — everything your brand needs to dominate under one roof.
             </p>
             <div class="hero-actions">
-              <a href="#/contact" class="btn btn-primary">Launch Your Project &rarr;</a>
-              <a href="#/services" class="btn btn-secondary">Explore Capabilities</a>
+              <a href="/contact" class="btn btn-primary">Launch Your Project &rarr;</a>
+              <a href="/services" class="btn btn-secondary">Explore Capabilities</a>
             </div>
           </div>
 
@@ -81,7 +81,7 @@ export async function renderHome() {
                     ${s.deliverables.slice(0, 3).map((d) => `<li>${d}</li>`).join('')}
                   </ul>
                 </div>
-                <a href="#/services" class="link-sky">Explore ${s.title.split('&')[0].trim()} &rarr;</a>
+                <a href="/services" class="link-sky">Explore ${s.title.split('&')[0].trim()} &rarr;</a>
               </article>
             `
             ).join('')}
@@ -97,7 +97,7 @@ export async function renderHome() {
               <span class="eyebrow">02 / SELECTED WORK</span>
               <h2 class="section-title" style="margin-bottom:0;">Engineered for measurable impact.</h2>
             </div>
-            <a href="#/projects" class="link-sky">View All Projects &rarr;</a>
+            <a href="/projects" class="link-sky">View All Projects &rarr;</a>
           </div>
 
           <div class="cards-grid-3">
@@ -132,7 +132,7 @@ export async function renderHome() {
               <span class="eyebrow eyebrow-orange">03 / STUDIO JOURNAL</span>
               <h2 class="section-title" style="margin-bottom:0;">Ideas on design, video &amp; growth.</h2>
             </div>
-            <a href="#/blogs" class="link-sky">Read All Articles &rarr;</a>
+            <a href="/blogs" class="link-sky">Read All Articles &rarr;</a>
           </div>
 
           <div class="cards-grid-3">
@@ -165,7 +165,7 @@ export async function renderHome() {
                 Whether you need a high-converting landing page, a full mobile app, scroll-stopping video edits, or a growth roadmap — let us build it together.
               </p>
             </div>
-            <a href="#/contact" class="btn btn-white">Start a Conversation &rarr;</a>
+            <a href="/contact" class="btn btn-white">Start a Conversation &rarr;</a>
           </div>
         </div>
       </section>
@@ -193,7 +193,7 @@ export async function bindHomeEvents() {
           <p>${proj.solution}</p>
         </div>
         <div style="margin-top:28px;">
-          <a href="#/contact" class="btn btn-primary" onclick="document.getElementById('modal-close').click()">Start a Similar Project &rarr;</a>
+          <a href="/contact" class="btn btn-primary" onclick="document.getElementById('modal-close').click()">Start a Similar Project &rarr;</a>
         </div>
       `);
     });

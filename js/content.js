@@ -14,17 +14,17 @@ async function fetchJsonItems(url) {
 
 export async function getProjects() {
   if (!projectsCache) {
-    projectsCache = await fetchJsonItems('./data/projects.json');
+    projectsCache = await fetchJsonItems('/data/projects.json');
   }
   return projectsCache;
 }
 
 export async function getBlogs() {
   if (!blogsCache) {
-    const filenames = await fetchJsonItems('./data/blogs.json');
+    const filenames = await fetchJsonItems('/data/blogs.json');
     const posts = await Promise.all(
       filenames.map(async (file) => {
-        const res = await fetch(`./content/blogs/${file}`, { cache: 'no-cache' });
+        const res = await fetch(`/content/blogs/${file}`, { cache: 'no-cache' });
         if (!res.ok) {
           throw new Error(`Failed to load blog ${file} (${res.status})`);
         }

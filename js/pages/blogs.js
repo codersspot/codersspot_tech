@@ -56,7 +56,7 @@ export async function bindBlogsEvents() {
         </div>
         <div style="margin-top:32px; padding-top:24px; background:var(--bg-muted); padding:24px;">
           <p style="font-weight:600; margin-bottom:8px;">Need help applying this to your brand?</p>
-          <a href="#/contact" class="link-sky" onclick="document.getElementById('modal-close').click()">Talk to Our Team &rarr;</a>
+          <a href="/contact" class="link-sky" onclick="document.getElementById('modal-close').click()">Talk to Our Team &rarr;</a>
         </div>
       `);
     });

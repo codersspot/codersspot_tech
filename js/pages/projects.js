@@ -52,7 +52,7 @@ export async function renderProjects() {
               <h2>Have an ambitious launch coming up?</h2>
               <p>Let us turn your next product, campaign, or rebrand into our next flagship case study.</p>
             </div>
-            <a href="#/contact" class="btn btn-white">Start Your Project &rarr;</a>
+            <a href="/contact" class="btn btn-white">Start Your Project &rarr;</a>
           </div>
         </div>
       </section>
@@ -101,7 +101,7 @@ function attachProjectModalListeners(projects) {
           <p>${proj.solution}</p>
         </div>
         <div style="margin-top:28px;">
-          <a href="#/contact" class="btn btn-primary" onclick="document.getElementById('modal-close').click()">Build Something Similar &rarr;</a>
+          <a href="/contact" class="btn btn-primary" onclick="document.getElementById('modal-close').click()">Build Something Similar &rarr;</a>
         </div>
       `);
     });

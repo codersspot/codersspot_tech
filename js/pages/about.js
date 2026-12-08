@@ -20,7 +20,7 @@ export function renderAbout() {
               <p style="color:var(--text-secondary); margin-bottom:28px;">
                 We intentionally reject bloated templates and visual clutter. Our design philosophy relies on disciplined typography, clean whitespace, and intentional color weight—creating digital experiences that feel unmistakably futuristic.
               </p>
-              <a href="#/projects" class="btn btn-primary">See Our Work &rarr;</a>
+              <a href="/projects" class="btn btn-primary">See Our Work &rarr;</a>
             </div>
 
             <div class="orange-feature-block">
@@ -76,7 +76,7 @@ export function renderAbout() {
               <h2>Want a studio that executes end-to-end?</h2>
               <p>Tell us where your brand is headed and we will assemble the exact creative and technical roadmap.</p>
             </div>
-            <a href="#/contact" class="btn btn-white">Work With Us &rarr;</a>
+            <a href="/contact" class="btn btn-white">Work With Us &rarr;</a>
           </div>
         </div>
       </section>

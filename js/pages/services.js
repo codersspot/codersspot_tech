@@ -1,8 +1,7 @@
 import { SERVICES, ALL_SERVICES } from '../data.js';
 
 function getSelectedServiceFromHash() {
-  const query = window.location.hash.split('?')[1] || '';
-  const params = new URLSearchParams(query);
+  const params = new URLSearchParams(window.location.search);
   const itemId = params.get('item');
   return ALL_SERVICES.find((s) => s.id === itemId) || ALL_SERVICES[0];
 }
@@ -84,7 +83,7 @@ export function renderServices() {
                     ${s.deliverables.map((d) => `<li>${d}</li>`).join('')}
                   </ul>
                 </div>
-                <a href="#/contact" class="link-sky">Request a Proposal &rarr;</a>
+                <a href="/contact" class="link-sky">Request a Proposal &rarr;</a>
               </article>
             `
             ).join('')}
@@ -103,7 +102,7 @@ function renderSpotlightInner(service) {
       <p style="color:var(--text-secondary); font-size:1.05rem; margin-bottom:28px;">
         ${service.fullDesc}
       </p>
-      <a href="#/contact" class="btn btn-primary">Book This Service &rarr;</a>
+      <a href="/contact" class="btn btn-primary">Book This Service &rarr;</a>
     </div>
     <div class="service-deliverables">
       <h4>Included Deliverables</h4>
