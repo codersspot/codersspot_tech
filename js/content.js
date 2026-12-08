@@ -14,36 +14,48 @@ async function fetchJsonItems(url) {
 
 export async function getProjects() {
   if (!projectsCache) {
-    projectsCache = await fetchJsonItems('/data/projects.json');
+    try {
+      projectsCache = await fetchJsonItems('/data/projects.json');
+    } catch (err) {
+      console.error(err);
+      return [];
+    }
   }
   return projectsCache;
 }
 
 export async function getBlogs() {
   if (!blogsCache) {
-    const filenames = await fetchJsonItems('/data/blogs.json');
-    const posts = await Promise.all(
-      filenames.map(async (file) => {
-        const res = await fetch(`/content/blogs/${file}`, { cache: 'no-cache' });
-        if (!res.ok) {
-          throw new Error(`Failed to load blog ${file} (${res.status})`);
-        }
-        const raw = await res.text();
-        const { meta, body } = parseFrontmatter(raw);
-        return {
-          id: meta.id || file.replace(/\.md$/i, ''),
-          category: meta.category || 'Insights',
-          date: meta.date || '',
-          readTime: meta.readTime || '4 min read',
-          theme: meta.theme || 'theme-orange',
-          index: meta.index || '01 / JOURNAL',
-          title: meta.title || file,
-          excerpt: meta.excerpt || '',
-          html: markdownToHtml(body)
-        };
-      })
-    );
-    blogsCache = posts;
+    try {
+      const filenames = await fetchJsonItems('/data/blogs.json');
+      const posts = await Promise.all(
+        filenames.map(async (file) => {
+          try {
+            const res = await fetch(`/content/blogs/${file}`, { cache: 'no-cache' });
+            if (!res.ok) return null;
+            const raw = await res.text();
+            const { meta, body } = parseFrontmatter(raw);
+            return {
+              id: meta.id || file.replace(/\.md$/i, ''),
+              category: meta.category || 'Insights',
+              date: meta.date || '',
+              readTime: meta.readTime || '4 min read',
+              theme: meta.theme || 'theme-orange',
+              index: meta.index || '01 / JOURNAL',
+              title: meta.title || file,
+              excerpt: meta.excerpt || '',
+              html: markdownToHtml(body)
+            };
+          } catch {
+            return null;
+          }
+        })
+      );
+      blogsCache = posts.filter(Boolean);
+    } catch (err) {
+      console.error(err);
+      return [];
+    }
   }
   return blogsCache;
 }
