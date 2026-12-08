@@ -135,9 +135,13 @@ export async function renderHome() {
             <a href="/blogs" class="link-sky">Read All Articles &rarr;</a>
           </div>
 
-          <div class="cards-grid-3">
-            ${blogs.slice(0, 3).map(
-              (b) => `
+          ${
+            blogs.length
+              ? `<div class="cards-grid-3">
+            ${blogs
+              .slice(0, 3)
+              .map(
+                (b) => `
               <article class="surface-card">
                 <div>
                   <p class="card-index">${b.index}</p>
@@ -150,8 +154,17 @@ export async function renderHome() {
                 </button>
               </article>
             `
-            ).join('')}
-          </div>
+              )
+              .join('')}
+          </div>`
+              : `<div class="surface-card" style="max-width:560px;">
+                  <p class="card-index">03 / STUDIO JOURNAL</p>
+                  <h3 class="card-title">Journal articles coming soon.</h3>
+                  <p class="card-text" style="margin-bottom:0;">
+                    Publish your first Markdown post from Pages CMS and it will appear here automatically.
+                  </p>
+                </div>`
+          }
         </div>
       </section>
 

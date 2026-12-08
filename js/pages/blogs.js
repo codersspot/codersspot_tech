@@ -15,9 +15,12 @@ export async function renderBlogs() {
             Field notes from our creative directors, frontend architects, and marketing strategists.
           </p>
 
-          <div class="cards-grid-3">
-            ${blogs.map(
-              (b) => `
+          ${
+            blogs.length
+              ? `<div class="cards-grid-3">
+            ${blogs
+              .map(
+                (b) => `
               <article class="surface-card">
                 <div>
                   <div class="visual-thumb ${b.theme}">
@@ -33,8 +36,17 @@ export async function renderBlogs() {
                 </button>
               </article>
             `
-            ).join('')}
-          </div>
+              )
+              .join('')}
+          </div>`
+              : `<div class="surface-card" style="max-width:560px;">
+                  <p class="card-index">00 / STUDIO JOURNAL</p>
+                  <h2 class="card-title">No articles published yet.</h2>
+                  <p class="card-text" style="margin-bottom:0;">
+                    New playbooks on design, video editing, web engineering, and growth are on the way.
+                  </p>
+                </div>`
+          }
         </div>
       </section>
     </div>
