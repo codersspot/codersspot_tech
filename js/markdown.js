@@ -16,6 +16,13 @@ function formatInline(text) {
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   // Italic
   out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  // Images ![alt](url) — allow http(s) and root-relative /assets/... paths
+  out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+    const cleanUrl = url.trim().split(/\s+/)[0];
+    const safeUrl = /^(https?:\/\/|\/)/i.test(cleanUrl) ? cleanUrl : '';
+    if (!safeUrl) return '';
+    return `<img src="${escapeHtml(safeUrl)}" alt="${alt}" loading="lazy" />`;
+  });
   // Links [text](url) — allow http(s) and relative/hash URLs
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
     const safeUrl = /^(https?:\/\/|\/|#)/i.test(url.trim()) ? url.trim() : '#';

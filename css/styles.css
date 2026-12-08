@@ -1396,6 +1396,16 @@ textarea.form-control {
   margin: 24px 0;
 }
 
+.modal-article-body img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-soft);
+  margin: 26px 0;
+}
+
 /* ==========================================================================
    Footer (Borderless)
    ========================================================================== */
