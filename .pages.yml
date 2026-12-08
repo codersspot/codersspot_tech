@@ -1,0 +1,108 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: blogs
+    label: Blogs
+    type: collection
+    path: content/blogs
+    filename: "{primary}.md"
+    view:
+      primary: id
+      fields:
+        - title
+        - category
+        - date
+    fields:
+      - name: id
+        type: string
+        label: ID (slug)
+        required: true
+      - name: category
+        type: string
+        label: Category
+      - name: date
+        type: string
+        label: Date
+      - name: readTime
+        type: string
+        label: Read Time
+        default: 4 min read
+      - name: theme
+        type: select
+        label: Card Theme
+        options:
+          values:
+            - theme-orange
+            - theme-sky
+            - theme-light
+        default: theme-orange
+      - name: index
+        type: string
+        label: Index Label
+      - name: title
+        type: string
+        label: Title
+        required: true
+      - name: excerpt
+        type: text
+        label: Excerpt
+      - name: body
+        type: rich-text
+        label: Body (Markdown)
+
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    fields:
+      - name: items
+        type: object
+        label: Projects List
+        list: true
+        fields:
+          - name: id
+            type: string
+            label: ID (slug)
+            required: true
+          - name: category
+            type: select
+            label: Category
+            options:
+              values:
+                - Content Creation
+                - Web Development
+                - App Development
+                - Marketing Consultancy
+          - name: theme
+            type: select
+            label: Card Theme
+            options:
+              values:
+                - theme-orange
+                - theme-sky
+                - theme-light
+            default: theme-orange
+          - name: index
+            type: string
+            label: Index
+          - name: title
+            type: string
+            label: Title
+            required: true
+          - name: client
+            type: string
+            label: Client
+          - name: metric
+            type: string
+            label: Key Metric
+          - name: summary
+            type: text
+            label: Summary
+          - name: challenge
+            type: text
+            label: Challenge
+          - name: solution
+            type: text
+            label: Solution

@@ -1,0 +1,41 @@
+name: Update Blogs Index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/blogs/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Regenerate data/blogs.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const files = fs.readdirSync("content/blogs")
+              .filter(f => f.endsWith(".md"))
+              .sort();
+            fs.writeFileSync("data/blogs.json", JSON.stringify({ items: files }, null, 2) + "\n");
+          '
+
+      - name: Commit updated blogs index if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/blogs.json)" ]; then
+            git add data/blogs.json
+            git commit -m "Auto-update data/blogs.json index"
+            git push
+          else
+            echo "No changes to data/blogs.json"
+          fi
