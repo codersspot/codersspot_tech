@@ -1,6 +1,5 @@
 import { SERVICES } from '../data.js';
 import { getProjects, getBlogs } from '../content.js';
-import { openModal } from '../modal.js';
 
 export async function renderHome() {
   const [projects, blogs] = await Promise.all([getProjects(), getBlogs()]);
@@ -113,9 +112,9 @@ export async function renderHome() {
                   <h3 class="card-title">${p.title}</h3>
                   <p class="card-text">${p.summary}</p>
                 </div>
-                <button class="link-sky" data-open-project="${p.id}" style="background:transparent; cursor:pointer; padding:0;">
+                <a href="/projects/${p.id}" class="link-sky">
                   Read Case Study &rarr;
-                </button>
+                </a>
               </article>
             `
               )
@@ -149,9 +148,9 @@ export async function renderHome() {
                   <h3 class="card-title">${b.title}</h3>
                   <p class="card-text">${b.excerpt}</p>
                 </div>
-                <button class="link-sky" data-open-blog="${b.id}" style="background:transparent; cursor:pointer; padding:0;">
+                <a href="/blogs/${b.id}" class="link-sky">
                   Read Article &rarr;
-                </button>
+                </a>
               </article>
             `
               )
@@ -184,46 +183,4 @@ export async function renderHome() {
       </section>
     </div>
   `;
-}
-
-export async function bindHomeEvents() {
-  const [projects, blogs] = await Promise.all([getProjects(), getBlogs()]);
-  document.querySelectorAll('[data-open-project]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const proj = projects.find((p) => p.id === btn.dataset.openProject);
-      if (!proj) return;
-      openModal(`
-        <p class="card-index">${proj.index}</p>
-        <h2 id="modal-title" style="font-size:2rem; margin-bottom:10px;">${proj.title}</h2>
-        <p class="meta-line">Client: ${proj.client} &bull; Outcome: <strong class="text-orange">${proj.metric}</strong></p>
-        <div class="visual-thumb ${proj.theme}" style="margin:24px 0;">
-          <span class="visual-thumb-label">${proj.category}</span>
-        </div>
-        <div class="modal-article-body">
-          <h4 style="margin-bottom:8px;">The Challenge</h4>
-          <p>${proj.challenge}</p>
-          <h4 style="margin-bottom:8px;">Our Solution</h4>
-          <p>${proj.solution}</p>
-        </div>
-        <div style="margin-top:28px;">
-          <a href="/contact" class="btn btn-primary" onclick="document.getElementById('modal-close').click()">Start a Similar Project &rarr;</a>
-        </div>
-      `);
-    });
-  });
-
-  document.querySelectorAll('[data-open-blog]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const post = blogs.find((b) => b.id === btn.dataset.openBlog);
-      if (!post) return;
-      openModal(`
-        <p class="card-index">${post.index}</p>
-        <p class="meta-line">${post.date} &bull; ${post.readTime}</p>
-        <h2 id="modal-title" style="font-size:2rem; margin-bottom:24px;">${post.title}</h2>
-        <div class="modal-article-body">
-          ${post.html}
-        </div>
-      `);
-    });
-  });
 }

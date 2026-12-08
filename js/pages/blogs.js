@@ -1,5 +1,4 @@
 import { getBlogs } from '../content.js';
-import { openModal } from '../modal.js';
 
 export async function renderBlogs() {
   const blogs = await getBlogs();
@@ -31,9 +30,9 @@ export async function renderBlogs() {
                   <h2 class="card-title" style="font-size:1.35rem;">${b.title}</h2>
                   <p class="card-text">${b.excerpt}</p>
                 </div>
-                <button class="link-sky" data-blog-read="${b.id}" style="background:transparent; cursor:pointer; padding:0;">
+                <a href="/blogs/${b.id}" class="link-sky">
                   Read Full Article &rarr;
-                </button>
+                </a>
               </article>
             `
               )
@@ -51,26 +50,4 @@ export async function renderBlogs() {
       </section>
     </div>
   `;
-}
-
-export async function bindBlogsEvents() {
-  const blogs = await getBlogs();
-  document.querySelectorAll('[data-blog-read]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const post = blogs.find((b) => b.id === btn.dataset.blogRead);
-      if (!post) return;
-      openModal(`
-        <p class="card-index">${post.index}</p>
-        <p class="meta-line">${post.date} &bull; ${post.readTime}</p>
-        <h2 id="modal-title" style="font-size:2rem; margin-bottom:24px;">${post.title}</h2>
-        <div class="modal-article-body">
-          ${post.html}
-        </div>
-        <div style="margin-top:32px; padding-top:24px; background:var(--bg-muted); padding:24px;">
-          <p style="font-weight:600; margin-bottom:8px;">Need help applying this to your brand?</p>
-          <a href="/contact" class="link-sky" onclick="document.getElementById('modal-close').click()">Talk to Our Team &rarr;</a>
-        </div>
-      `);
-    });
-  });
 }

@@ -1,8 +1,10 @@
-import { renderHome, bindHomeEvents } from './pages/home.js';
+import { renderHome } from './pages/home.js';
 import { renderAbout } from './pages/about.js';
 import { renderServices, bindServicesEvents } from './pages/services.js';
 import { renderProjects, bindProjectsEvents } from './pages/projects.js';
-import { renderBlogs, bindBlogsEvents } from './pages/blogs.js';
+import { renderProjectDetail } from './pages/project-detail.js';
+import { renderBlogs } from './pages/blogs.js';
+import { renderBlogDetail } from './pages/blog-detail.js';
 import { renderContact, bindContactEvents } from './pages/contact.js';
 import { initModal, closeModal } from './modal.js';
 import { ALL_SERVICES } from './data.js';
@@ -10,8 +12,7 @@ import { ALL_SERVICES } from './data.js';
 const ROUTES = {
   home: {
     title: 'CodersSpot Tech — Digital Marketing, Content & Engineering Studio',
-    render: renderHome,
-    bind: bindHomeEvents
+    render: renderHome
   },
   about: {
     title: 'About — CodersSpot Tech',
@@ -29,8 +30,7 @@ const ROUTES = {
   },
   blogs: {
     title: 'Blogs — CodersSpot Tech',
-    render: renderBlogs,
-    bind: bindBlogsEvents
+    render: renderBlogs
   },
   contact: {
     title: 'Contact — CodersSpot Tech',
@@ -39,10 +39,24 @@ const ROUTES = {
   }
 };
 
-function getRouteFromPath() {
-  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-  if (!path || path === 'home') return 'home';
-  return ROUTES[path] ? path : 'home';
+function parsePath() {
+  const clean = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  const parts = clean.split('/').filter(Boolean);
+  const first = (parts[0] || '').toLowerCase();
+
+  if (!first || first === 'home') {
+    return { routeKey: 'home', navKey: 'home', param: null };
+  }
+  if (first === 'projects' && parts[1]) {
+    return { routeKey: 'project-detail', navKey: 'projects', param: decodeURIComponent(parts[1]) };
+  }
+  if (first === 'blogs' && parts[1]) {
+    return { routeKey: 'blog-detail', navKey: 'blogs', param: decodeURIComponent(parts[1]) };
+  }
+  if (ROUTES[first]) {
+    return { routeKey: first, navKey: first, param: null };
+  }
+  return { routeKey: 'home', navKey: 'home', param: null };
 }
 
 function navigateTo(url) {
@@ -81,21 +95,29 @@ function closeNavDropdown() {
 }
 
 async function renderRoute() {
-  const routeKey = getRouteFromPath();
-  const route = ROUTES[routeKey];
+  const { routeKey, navKey, param } = parsePath();
   const app = document.getElementById('app');
-  if (!app || !route) return;
+  if (!app) return;
 
   closeModal();
   closeMobileMenu();
   closeNavDropdown();
 
-  document.title = route.title;
-  app.innerHTML = await route.render();
-  updateActiveNav(routeKey);
-
-  if (typeof route.bind === 'function') {
-    route.bind();
+  if (routeKey === 'project-detail') {
+    app.innerHTML = await renderProjectDetail(param);
+    updateActiveNav(navKey);
+  } else if (routeKey === 'blog-detail') {
+    app.innerHTML = await renderBlogDetail(param);
+    updateActiveNav(navKey);
+  } else {
+    const route = ROUTES[routeKey];
+    if (!route) return;
+    document.title = route.title;
+    app.innerHTML = await route.render();
+    updateActiveNav(navKey);
+    if (typeof route.bind === 'function') {
+      route.bind();
+    }
   }
 
   window.scrollTo({ top: 0, behavior: 'instant' });

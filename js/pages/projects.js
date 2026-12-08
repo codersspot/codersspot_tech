@@ -1,5 +1,4 @@
 import { getProjects } from '../content.js';
-import { openModal } from '../modal.js';
 
 const CATEGORIES = [
   'All',
@@ -73,39 +72,13 @@ function renderProjectCards(list) {
         <h3 class="card-title">${p.title}</h3>
         <p class="card-text">${p.summary}</p>
       </div>
-      <button class="link-sky" data-project-detail="${p.id}" style="background:transparent; cursor:pointer; padding:0;">
+      <a href="/projects/${p.id}" class="link-sky">
         Read Case Study &rarr;
-      </button>
+      </a>
     </article>
   `
     )
     .join('');
-}
-
-function attachProjectModalListeners(projects) {
-  document.querySelectorAll('[data-project-detail]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const proj = projects.find((p) => p.id === btn.dataset.projectDetail);
-      if (!proj) return;
-      openModal(`
-        <p class="card-index">${proj.index}</p>
-        <h2 id="modal-title" style="font-size:2rem; margin-bottom:10px;">${proj.title}</h2>
-        <p class="meta-line">Client: ${proj.client} &bull; Result: <strong class="text-orange">${proj.metric}</strong></p>
-        <div class="visual-thumb ${proj.theme}" style="margin:24px 0;">
-          <span class="visual-thumb-label">${proj.category}</span>
-        </div>
-        <div class="modal-article-body">
-          <h4 style="margin-bottom:8px;">The Challenge</h4>
-          <p>${proj.challenge}</p>
-          <h4 style="margin-bottom:8px;">Our Solution</h4>
-          <p>${proj.solution}</p>
-        </div>
-        <div style="margin-top:28px;">
-          <a href="/contact" class="btn btn-primary" onclick="document.getElementById('modal-close').click()">Build Something Similar &rarr;</a>
-        </div>
-      `);
-    });
-  });
 }
 
 export async function bindProjectsEvents() {
@@ -113,8 +86,6 @@ export async function bindProjectsEvents() {
   const filters = document.querySelectorAll('[data-project-filter]');
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
-
-  attachProjectModalListeners(projects);
 
   filters.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -128,7 +99,6 @@ export async function bindProjectsEvents() {
 
       const filtered = cat === 'All' ? projects : projects.filter((p) => p.category === cat);
       grid.innerHTML = renderProjectCards(filtered);
-      attachProjectModalListeners(projects);
     });
   });
 }
