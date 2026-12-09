@@ -146,6 +146,18 @@ select {
   letter-spacing: 0.04em;
 }
 
+.brand-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.brand-logo-footer {
+  height: 50px;
+}
+
 .brand-mark {
   width: 14px;
   height: 14px;
