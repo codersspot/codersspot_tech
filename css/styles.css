@@ -133,7 +133,7 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
+  height: 88px;
 }
 
 .brand {
@@ -148,14 +148,14 @@ select {
 
 .brand-logo {
   display: block;
-  height: 44px;
+  height: 56px;
   width: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
 
 .brand-logo-footer {
-  height: 50px;
+  height: 64px;
 }
 
 .brand-mark {
