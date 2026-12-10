@@ -1,4 +1,4 @@
-import { getBlogs } from '../content.js';
+import { getBlogs, renderBannerThumb } from '../content.js';
 
 export async function renderBlogDetail(id) {
   const blogs = await getBlogs();
@@ -33,9 +33,7 @@ export async function renderBlogDetail(id) {
           <h1 class="section-title">${post.title}</h1>
           ${post.excerpt ? `<p class="section-lead" style="margin-bottom:36px;">${post.excerpt}</p>` : ''}
 
-          <div class="visual-thumb ${post.theme}" style="height:240px; margin-bottom:44px;">
-            <span class="visual-thumb-label">${post.category}</span>
-          </div>
+          ${renderBannerThumb(post, post.category, 'height:240px; margin-bottom:44px;')}
 
           <article class="surface-card" style="padding:48px;">
             <div class="modal-article-body">

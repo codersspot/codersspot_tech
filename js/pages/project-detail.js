@@ -1,4 +1,4 @@
-import { getProjects } from '../content.js';
+import { getProjects, renderBannerThumb } from '../content.js';
 
 export async function renderProjectDetail(id) {
   const projects = await getProjects();
@@ -34,9 +34,7 @@ export async function renderProjectDetail(id) {
             Outcome: <strong class="text-orange">${proj.metric}</strong>
           </p>
 
-          <div class="visual-thumb ${proj.theme}" style="height:280px; margin-bottom:48px;">
-            <span class="visual-thumb-label">${proj.metric}</span>
-          </div>
+          ${renderBannerThumb(proj, proj.metric, 'height:280px; margin-bottom:48px;')}
 
           <div class="split-layout">
             <div class="surface-card">

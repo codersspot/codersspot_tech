@@ -1,4 +1,4 @@
-import { getBlogs } from '../content.js';
+import { getBlogs, renderBannerThumb } from '../content.js';
 
 export async function renderBlogs() {
   const blogs = await getBlogs();
@@ -22,9 +22,7 @@ export async function renderBlogs() {
                 (b) => `
               <article class="surface-card">
                 <div>
-                  <div class="visual-thumb ${b.theme}">
-                    <span class="visual-thumb-label">${b.category}</span>
-                  </div>
+                  ${renderBannerThumb(b, b.category)}
                   <p class="card-index">${b.index}</p>
                   <p class="meta-line">${b.date} &bull; ${b.readTime}</p>
                   <h2 class="card-title" style="font-size:1.35rem;">${b.title}</h2>

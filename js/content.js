@@ -40,6 +40,7 @@ export async function getBlogs() {
               category: meta.category || 'Insights',
               date: meta.date || '',
               readTime: meta.readTime || '4 min read',
+              banner: meta.banner || '',
               theme: meta.theme || 'theme-orange',
               index: meta.index || '01 / JOURNAL',
               title: meta.title || file,
@@ -58,4 +59,25 @@ export async function getBlogs() {
     }
   }
   return blogsCache;
+}
+
+export function renderBannerThumb(item, label, styleAttr = '') {
+  const safeStyle = styleAttr ? ` style="${styleAttr}"` : '';
+  if (item && item.banner) {
+    const safeSrc = item.banner.replace(/"/g, '&quot;');
+    const safeAlt = (item.title || label || 'Banner').replace(/"/g, '&quot;');
+    return `
+      <div class="visual-thumb has-banner"${safeStyle}>
+        <img src="${safeSrc}" alt="${safeAlt}" class="visual-thumb-img" loading="lazy" />
+        <span class="visual-thumb-label">${label}</span>
+      </div>
+    `;
+  }
+
+  const fallbackTheme = (item && item.theme) || 'theme-orange';
+  return `
+    <div class="visual-thumb ${fallbackTheme}"${safeStyle}>
+      <span class="visual-thumb-label">${label}</span>
+    </div>
+  `;
 }

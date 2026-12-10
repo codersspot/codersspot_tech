@@ -29,15 +29,9 @@ content:
         type: string
         label: Read Time
         default: 4 min read
-      - name: theme
-        type: select
-        label: Card Theme
-        options:
-          values:
-            - theme-orange
-            - theme-sky
-            - theme-light
-        default: theme-orange
+      - name: banner
+        type: image
+        label: Banner Image
       - name: index
         type: string
         label: Index Label
@@ -75,15 +69,9 @@ content:
                 - Web Development
                 - App Development
                 - Marketing Consultancy
-          - name: theme
-            type: select
-            label: Card Theme
-            options:
-              values:
-                - theme-orange
-                - theme-sky
-                - theme-light
-            default: theme-orange
+          - name: banner
+            type: image
+            label: Banner Image
           - name: index
             type: string
             label: Index

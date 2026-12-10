@@ -1,4 +1,4 @@
-import { getProjects } from '../content.js';
+import { getProjects, renderBannerThumb } from '../content.js';
 
 const CATEGORIES = [
   'All',
@@ -77,9 +77,7 @@ function renderProjectCards(list) {
       (p) => `
     <article class="surface-card">
       <div>
-        <div class="visual-thumb ${p.theme}">
-          <span class="visual-thumb-label">${p.metric}</span>
-        </div>
+        ${renderBannerThumb(p, p.metric)}
         <p class="card-index">${p.index}</p>
         <h3 class="card-title">${p.title}</h3>
         <p class="card-text">${p.summary}</p>
