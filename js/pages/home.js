@@ -99,8 +99,11 @@ export async function renderHome() {
             <a href="/projects" class="link-sky">View All Projects &rarr;</a>
           </div>
 
-          <div class="cards-grid-3">
-            ${projects.slice(0, 3)
+          ${
+            projects.length
+              ? `<div class="cards-grid-3">
+            ${projects
+              .slice(0, 3)
               .map(
                 (p) => `
               <article class="surface-card">
@@ -119,7 +122,15 @@ export async function renderHome() {
             `
               )
               .join('')}
-          </div>
+          </div>`
+              : `<div class="surface-card" style="max-width:560px;">
+                  <p class="card-index">02 / SELECTED WORK</p>
+                  <h3 class="card-title">Case studies coming soon.</h3>
+                  <p class="card-text" style="margin-bottom:0;">
+                    Add your client projects in Pages CMS and they will appear here automatically.
+                  </p>
+                </div>`
+          }
         </div>
       </section>
 

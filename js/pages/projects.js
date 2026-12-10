@@ -60,6 +60,18 @@ export async function renderProjects() {
 }
 
 function renderProjectCards(list) {
+  if (!list.length) {
+    return `
+      <div class="surface-card" style="grid-column: 1 / -1; max-width: 560px;">
+        <p class="card-index">00 / PORTFOLIO</p>
+        <h2 class="card-title">No projects published yet.</h2>
+        <p class="card-text" style="margin-bottom:0;">
+          Add your first case study in Pages CMS and it will appear here automatically.
+        </p>
+      </div>
+    `;
+  }
+
   return list
     .map(
       (p) => `
