@@ -12,10 +12,21 @@ async function fetchJsonItems(url) {
   return Array.isArray(data.items) ? data.items : [];
 }
 
+export function normalizeId(val) {
+  return String(val || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-');
+}
+
 export async function getProjects() {
   if (!projectsCache) {
     try {
-      projectsCache = await fetchJsonItems('/data/projects.json');
+      const rawItems = await fetchJsonItems('/data/projects.json');
+      projectsCache = rawItems.map((item) => ({
+        ...item,
+        id: normalizeId(item.id || item.title)
+      }));
     } catch (err) {
       console.error(err);
       return [];
@@ -36,7 +47,7 @@ export async function getBlogs() {
             const raw = await res.text();
             const { meta, body } = parseFrontmatter(raw);
             return {
-              id: meta.id || file.replace(/\.md$/i, ''),
+              id: normalizeId(meta.id || file.replace(/\.md$/i, '')),
               category: meta.category || 'Insights',
               date: meta.date || '',
               readTime: meta.readTime || '4 min read',

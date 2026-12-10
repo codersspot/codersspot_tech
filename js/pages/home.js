@@ -108,7 +108,7 @@ export async function renderHome() {
                 (p) => `
               <article class="surface-card">
                 <div>
-                  ${renderBannerThumb(p, p.metric)}
+                  ${renderBannerThumb(p, p.metric || p.category || '')}
                   <p class="card-index">${p.index}</p>
                   <h3 class="card-title">${p.title}</h3>
                   <p class="card-text">${p.summary}</p>

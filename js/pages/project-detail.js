@@ -1,8 +1,9 @@
-import { getProjects, renderBannerThumb } from '../content.js';
+import { getProjects, renderBannerThumb, normalizeId } from '../content.js';
 
 export async function renderProjectDetail(id) {
   const projects = await getProjects();
-  const proj = projects.find((p) => p.id === id);
+  const targetId = normalizeId(id);
+  const proj = projects.find((p) => p.id === targetId);
 
   if (!proj) {
     return `
@@ -29,12 +30,12 @@ export async function renderProjectDetail(id) {
           <p class="eyebrow">${proj.index}</p>
           <h1 class="section-title" style="max-width:860px;">${proj.title}</h1>
           <p class="meta-line" style="font-size:1rem; margin-bottom:36px;">
-            Client: <strong style="color:var(--text-main);">${proj.client}</strong> &bull;
-            Discipline: ${proj.category} &bull;
-            Outcome: <strong class="text-orange">${proj.metric}</strong>
+            Client: <strong style="color:var(--text-main);">${proj.client || 'CodersSpot'}</strong> &bull;
+            Discipline: ${proj.category || 'Digital'}
+            ${proj.metric ? `&bull; Outcome: <strong class="text-orange">${proj.metric}</strong>` : ''}
           </p>
 
-          ${renderBannerThumb(proj, proj.metric, 'height:280px; margin-bottom:48px;')}
+          ${renderBannerThumb(proj, proj.metric || proj.category || '', 'height:280px; margin-bottom:48px;')}
 
           <div class="split-layout">
             <div class="surface-card">

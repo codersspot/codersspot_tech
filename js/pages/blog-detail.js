@@ -1,8 +1,9 @@
-import { getBlogs, renderBannerThumb } from '../content.js';
+import { getBlogs, renderBannerThumb, normalizeId } from '../content.js';
 
 export async function renderBlogDetail(id) {
   const blogs = await getBlogs();
-  const post = blogs.find((b) => b.id === id);
+  const targetId = normalizeId(id);
+  const post = blogs.find((b) => b.id === targetId);
 
   if (!post) {
     return `
