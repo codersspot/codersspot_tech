@@ -106,17 +106,17 @@ export async function renderHome() {
               .slice(0, 3)
               .map(
                 (p) => `
-              <article class="surface-card">
+              <a href="/projects/${p.id}" class="surface-card card-link">
                 <div>
                   ${renderBannerThumb(p, p.metric || p.category || '')}
                   <p class="card-index">${p.index}</p>
                   <h3 class="card-title">${p.title}</h3>
                   <p class="card-text">${p.summary}</p>
                 </div>
-                <a href="/projects/${p.id}" class="link-sky">
+                <span class="link-sky">
                   Read Case Study &rarr;
-                </a>
-              </article>
+                </span>
+              </a>
             `
               )
               .join('')}
@@ -150,17 +150,17 @@ export async function renderHome() {
               .slice(0, 3)
               .map(
                 (b) => `
-              <article class="surface-card">
+              <a href="/blogs/${b.id}" class="surface-card card-link">
                 <div>
                   <p class="card-index">${b.index}</p>
                   <p class="meta-line">${b.date} &bull; ${b.readTime}</p>
                   <h3 class="card-title">${b.title}</h3>
                   <p class="card-text">${b.excerpt}</p>
                 </div>
-                <a href="/blogs/${b.id}" class="link-sky">
+                <span class="link-sky">
                   Read Article &rarr;
-                </a>
-              </article>
+                </span>
+              </a>
             `
               )
               .join('')}

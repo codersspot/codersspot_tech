@@ -20,7 +20,7 @@ export async function renderBlogs() {
             ${blogs
               .map(
                 (b) => `
-              <article class="surface-card">
+              <a href="/blogs/${b.id}" class="surface-card card-link">
                 <div>
                   ${renderBannerThumb(b, b.category)}
                   <p class="card-index">${b.index}</p>
@@ -28,10 +28,10 @@ export async function renderBlogs() {
                   <h2 class="card-title" style="font-size:1.35rem;">${b.title}</h2>
                   <p class="card-text">${b.excerpt}</p>
                 </div>
-                <a href="/blogs/${b.id}" class="link-sky">
+                <span class="link-sky">
                   Read Full Article &rarr;
-                </a>
-              </article>
+                </span>
+              </a>
             `
               )
               .join('')}

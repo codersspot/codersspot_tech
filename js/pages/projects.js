@@ -75,17 +75,17 @@ function renderProjectCards(list) {
   return list
     .map(
       (p) => `
-    <article class="surface-card">
+    <a href="/projects/${p.id}" class="surface-card card-link">
       <div>
         ${renderBannerThumb(p, p.metric || p.category || '')}
         <p class="card-index">${p.index}</p>
         <h3 class="card-title">${p.title}</h3>
         <p class="card-text">${p.summary}</p>
       </div>
-      <a href="/projects/${p.id}" class="link-sky">
+      <span class="link-sky">
         Read Case Study &rarr;
-      </a>
-    </article>
+      </span>
+    </a>
   `
     )
     .join('');
